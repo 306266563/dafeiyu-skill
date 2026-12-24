@@ -1,6 +1,6 @@
 """校验仓库内 Markdown 引用的表情包文件是否存在（死链检测）。
 
-扫描范围：仓库根目录及 memes/ 下所有 .md 文件。
+扫描范围：仓库根目录及所有子目录里的 .md（跳过 .git、local、__pycache__）。
 用法：python memes/verify.py
 退出码：0 = 无死链，1 = 有死链
 """
@@ -13,6 +13,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+SKIP_DIRS = {".git", "local", "__pycache__", ".githooks", "node_modules"}
 
 # 匹配 memes/xxx.png 或 memes\xxx.png
 PAT = re.compile(r"memes[/\\]([^`|\s\)]+?\.(?:png|jpg|jpeg|webp|gif))")
@@ -20,13 +21,11 @@ PLACEHOLDERS = {"名字.png", "原图名-黑色版.png", "xxx.png", "<名字>.pn
 
 
 def docs():
-    seen = set()
-    for base in (ROOT, HERE):
-        for name in sorted(os.listdir(base)):
-            p = os.path.join(base, name)
-            if os.path.isfile(p) and name.lower().endswith(".md") and p not in seen:
-                seen.add(p)
-                yield p
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
+        for name in sorted(files):
+            if name.lower().endswith(".md"):
+                yield os.path.join(base, name)
 
 
 def main():
@@ -41,7 +40,7 @@ def main():
                 continue
             dead.setdefault(os.path.relpath(doc, ROOT), []).append(name)
 
-    print(f"引用总数 {refs}，图库 {len(have)} 张")
+    print(f"引用总数 {refs}，图库 {len(have)} 张，扫描文档 {sum(1 for _ in docs())} 个")
     if not dead:
         print("死链：0 ✅")
         return 0
