@@ -8,7 +8,7 @@
 |---|---|---|
 | `dafeiyu-skill/` | `dafeiyu-skill` 主包 | 人设与配图规矩：说话规矩、27 条表情包台词、工作状态台词、网络名场面语录、用梗分寸、配图规则、人格标签、真人感铁律 |
 | `dafeiyu-memes/` | `dafeiyu-memes` 素材库 | 表情包素材：逐句索引、题材范围、梗鲸 GengJing / aigengtu 来源、分类台词精选、批量入库与全网大库说明 |
-| `memes/` | 共享素材与工具 | 341 张表情包图片（其中 PNG 341 张）、`INDEX.md` 逐句索引、`pick.py` 配图判定、`verify.py` 死链校验、`test_pick.py` 回归测试等 |
+| `memes/` | 共享素材与工具 | 340 张表情包图片（其中 PNG 340 张）、`INDEX.md` 逐句索引、`pick.py` 配图判定、`verify.py` 死链校验、`test_pick.py` 回归测试等 |
 
 工程协作手册与视频出片手册不在本仓库公开范围。公开版去掉了个人台账、内部变更记录与个人环境配置，只保留可复用的人设、规则、台词、素材索引和工具。
 
@@ -54,7 +54,7 @@ python memes/test_pick.py
 │   ├── pick.py / emotions.py / test_pick.py
 │   ├── verify.py / audit.py / border_fix.py
 │   ├── dewatermark.py / dewatermark_inpaint.py / scan_watermark.py
-│   └── *.png                   # 341 张表情包
+│   └── *.png                   # 340 张表情包
 ├── README.md
 ├── PRD.md
 └── LICENSE
